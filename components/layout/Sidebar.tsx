@@ -7,7 +7,7 @@ export default function Sidebar() {
     <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-widest text-muted">Your community</p>
     <BoardNavigation />
     <div className="my-7 border-t border-line" />
-    <section className="rounded-2xl border border-line bg-white p-5 shadow-panel">
+    <section className="rounded-[22px] border border-oc-ink bg-white p-5 shadow-panel">
       <Icon name="shield" className="mb-4 h-6 w-6 text-indigo-700" />
       <h2 className="text-sm font-semibold text-ink">An alias. A little freedom.</h2>
       <p className="mt-2 text-sm leading-6 text-muted">Your posts carry your chosen name. Keep identifying details out of the conversation.</p>

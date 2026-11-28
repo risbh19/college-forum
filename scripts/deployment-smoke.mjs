@@ -17,7 +17,7 @@ try {
   const login = await request(frontend, '/login');
   assert.equal(login.status, 200, 'Frontend login must be public');
   const html = await login.text();
-  assert.match(html, /Personal Gmail and Google Workspace accounts are welcome/);
+  assert.match(html, /Continue with Google/);
   assert.doesNotMatch(html, /Explore as shadowcoder|Try username setup/);
   for (const name of ['content-security-policy', 'x-frame-options', 'x-content-type-options', 'strict-transport-security']) assert.ok(login.headers.get(name), `Missing ${name}`);
   console.log('PASS open Google production login, no demo accounts, security headers');

@@ -6,9 +6,9 @@ export const dynamic = 'force-dynamic';
 
 export default function PrivacyPage() {
   return <main className="min-h-screen bg-canvas px-6 py-12 text-ink">
-    <article className="mx-auto max-w-2xl rounded-2xl border border-line bg-white p-7 sm:p-10">
-      <Link href="/" className="text-sm font-semibold text-indigo-600">College Forum</Link>
-      <h1 className="mt-6 text-3xl font-bold tracking-tight text-ink">Privacy at College Forum</h1>
+    <article className="mx-auto max-w-2xl rounded-[22px] border border-oc-ink bg-white p-7 sm:p-10">
+      <Link href="/" className="text-sm font-semibold text-indigo-600">Off Campus</Link>
+      <h1 className="mt-6 text-3xl font-bold tracking-tight text-ink">Privacy at Off Campus</h1>
       <div className="mt-7 space-y-6 text-sm leading-7">
         <section><h2 className="font-semibold text-ink">Google account verification</h2><p>Sign in with a verified Gmail or Google Workspace account. A college email address is not required. Google processes your sign-in. We use your email briefly to derive a stable anonymous account ID with a secret key, then discard the Google profile from the application session. Our forum database does not store your email, real name, profile picture, Google account ID, or IP address.</p></section>
         <section><h2 className="font-semibold text-ink">What the forum stores</h2><p>We store your anonymous account ID, permanent username, posts, comments, votes, timestamps, and security counters. Other signed-in members see your username and contributions. They do not receive your anonymous account ID. Your own account ID is included in your signed-in session.</p></section>

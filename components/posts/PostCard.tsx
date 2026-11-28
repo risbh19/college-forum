@@ -7,7 +7,7 @@ import { Icon } from "@/components/ui/Icon";
 import ReportButton from "@/components/ui/ReportButton";
 
 export default function PostCard({ post }: { post: PostSummary }) {
-  return <article className="rounded-2xl border border-line bg-white p-4 shadow-panel transition-colors hover:border-indigo-200 sm:p-6">
+  return <article className="rounded-[22px] border border-oc-ink bg-white p-4 shadow-panel transition-colors hover:border-indigo-200 sm:p-6">
     <div className="flex items-start gap-3 sm:gap-5"><VoteButton postId={post.id} initialScore={post.score} initialMyVote={post.myVote} />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1"><BoardBadge slug={post.board} /><span className="break-words text-xs font-medium text-muted">u/{post.author.username}</span><span className="text-slate-300" aria-hidden="true">·</span><time dateTime={post.createdAt} className="text-xs text-muted">{timeAgo(post.createdAt)}</time>{post.isMine && <span className="rounded-md bg-indigo-50 px-2 py-1 text-xs font-semibold text-indigo-800">You</span>}</div>

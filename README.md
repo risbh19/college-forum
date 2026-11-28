@@ -1,6 +1,6 @@
 <div align="center">
 
-# College Forum
+# Off Campus
 
 **A campus conversation starts with a username.**
 
@@ -21,7 +21,7 @@ The database stores a keyed anonymous ID and chosen username, never the Google e
 
 ## The problem
 
-Campus discussions need a place for questions, shared experiences and community feedback. College Forum gives members a consistent username and discussion boards, with reporting and administrator tools to manage content.
+Campus discussions need a place for questions, shared experiences and community feedback. Off Campus gives members a consistent username and discussion boards, with reporting and administrator tools to manage content.
 
 ## At a glance
 

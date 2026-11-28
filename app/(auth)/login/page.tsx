@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+
 import Link from "next/link";
 import GoogleSignInButton from "@/components/auth/GoogleSignInButton";
+import LandingHero from "@/components/auth/LandingHero";
+import BrandLogo from "@/components/ui/BrandLogo";
 import LocalLogin from "@/components/auth/LocalLogin";
-import { Icon, boardIcons } from "@/components/ui/Icon";
-import { BOARDS } from "@/lib/boards";
+import { Icon } from "@/components/ui/Icon";
 import { isLocalDemo } from "@/lib/local-mode";
 
-export const metadata: Metadata = { title: "Welcome" };
+// Fonts are bundled (OFL) so builds need no network and the CSP (font-src 'self') holds.
+export const metadata: Metadata = { title: { absolute: "off campus" } };
 
 const authErrors: Record<string, string> = {
   AccessDenied: "Please use a verified Gmail or Google Workspace account. A college email address is not required.",
@@ -23,35 +26,53 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const configured = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET && process.env.NEXTAUTH_SECRET && (process.env.ANON_PEPPER?.length || 0) >= 32 && process.env.BACKEND_URL && (process.env.BACKEND_SHARED_SECRET?.length || 0) >= 32);
   const errorCode = typeof query.error === "string" ? query.error : undefined;
 
-
   return (
-    <main className="min-h-dvh bg-canvas lg:grid lg:grid-cols-[0.95fr_1.05fr]">
-      <section aria-label="About College Forum" className="relative flex flex-col overflow-hidden bg-ink px-6 py-6 text-white sm:px-10 lg:min-h-dvh lg:justify-between lg:px-14 lg:py-10 xl:px-20">
-        <Link href="/login" className="relative inline-flex min-h-11 w-fit items-center gap-3 rounded-xl" aria-label="College Forum home"><span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/20"><Icon name="chat" className="h-5 w-5" /></span><span className="text-xl font-semibold tracking-tight">college<span className="font-normal text-slate-300">forum</span><span className="text-indigo-300">.</span></span></Link>
-        <div className="relative hidden max-w-lg py-16 lg:block">
-          <p className="mb-7 text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">The campus common room</p>
-          <p className="text-5xl font-semibold leading-[1.12] tracking-[-0.045em] xl:text-6xl">Big thoughts.<br />Real conversations.<br /><span className="text-indigo-200">Your chosen name.</span></p>
-          <p className="mt-7 max-w-sm text-base leading-8 text-slate-300">From the question you almost didn’t ask to the advice that makes a difference. There’s a place for it here.</p>
-          <div className="mt-12 border-t border-white/15 pt-7"><p className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-300">Find your corner</p><div className="flex flex-wrap gap-2">{BOARDS.map(board => <span key={board.slug} className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-2 text-sm text-slate-200"><Icon name={boardIcons[board.slug] || "chat"} className="h-4 w-4 text-indigo-200" />{board.label}</span>)}</div></div>
-        </div>
-        <p className="hidden items-center gap-2 text-sm leading-6 text-slate-300 lg:flex"><Icon name="shield" className="h-4 w-4 shrink-0 text-indigo-200" />A community built around your alias.</p>
-      </section>
-      <section aria-label="Join College Forum" className="flex min-h-[calc(100dvh-92px)] flex-col px-5 py-6 sm:px-10 lg:min-h-dvh lg:px-12 lg:py-8">
-        <nav aria-label="Site links" className="flex justify-end"><Link href="/privacy" className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-medium text-muted hover:text-indigo-700"><Icon name="shield" className="h-4 w-4" />Privacy</Link></nav>
-        <div className="mx-auto flex w-full max-w-[480px] flex-1 items-center py-8 sm:py-12">
-          <div className="w-full rounded-3xl border border-line bg-white p-6 shadow-float sm:p-10">
-            <span className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-700"><Icon name="chat" className="h-6 w-6" /></span>
-            <p className="text-xs font-semibold uppercase tracking-widest text-indigo-700">{localDemo ? "Explore on your computer" : "A space to be yourself"}</p>
-            <h1 className="mt-3 text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">{localDemo ? "Make yourself at home." : "Welcome to your common room."}</h1>
-            <p className="mb-8 mt-4 text-base leading-7 text-muted">{localDemo ? "Try the forum with a shared demo account. No external sign-in needed." : "Questions, ideas and honest conversations. Bring your perspective."}</p>
-            {errorCode && <p role="alert" className="mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-800">{localDemo ? "We couldn't open this local account. Please try again." : authErrors[errorCode] || authErrors.Default}</p>}
-            {localDemo ? <LocalLogin /> : <><GoogleSignInButton configured={configured} /><p className="mt-4 text-center text-sm leading-6 text-muted">Personal Gmail and Google Workspace accounts are welcome.</p></>}
-            {!localDemo && <section className="mt-8 flex gap-3 border-t border-line pt-6"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-50 text-indigo-700"><Icon name="shield" className="h-5 w-5" /></span><div><h2 className="text-sm font-semibold text-ink">Your voice. Your alias.</h2><p className="mt-2 text-sm leading-6 text-muted">Your posts show your chosen username. Your Google email, name and photo are never stored in the forum database.</p></div></section>}
-            {localDemo ? <p className="mt-6 border-t border-line pt-5 text-sm leading-6 text-muted">Demo accounts are shared, not private. Avoid sharing personal information.</p> : <details className="mt-6 border-t border-line pt-2"><summary className="min-h-11 py-3 text-sm font-semibold text-muted hover:text-indigo-700">What anonymity means here</summary><div className="space-y-3 pb-2 text-sm leading-7 text-muted"><p>The forum uses a keyed anonymous ID and your chosen username. It does not store your Google identity or IP address.</p><p>Google sees sign-in and hosting providers may keep IP logs. Someone with the database and secret key can test emails for matches. Your writing and what you share can identify you.</p><Link href="/privacy" className="inline-flex min-h-11 items-center gap-2 font-semibold text-indigo-700">Read the privacy notice<Icon name="arrow-right" className="h-4 w-4" /></Link></div></details>}
+    <div className={`relative isolate flex min-h-dvh flex-col gap-10 overflow-hidden bg-oc-paper p-5 font-oc-sans text-oc-ink min-[900px]:min-h-[max(900px,100dvh)] min-[900px]:px-12 min-[900px]:pb-8 min-[900px]:pt-7`}>
+      <div aria-hidden="true" className="absolute -right-20 -top-24 -z-10 h-64 w-64 rounded-full bg-oc-lavender min-[900px]:-right-[120px] min-[900px]:-top-[140px] min-[900px]:h-[420px] min-[900px]:w-[420px]" />
+      <div aria-hidden="true" className="absolute bottom-[90px] left-[44%] -z-10 hidden h-[120px] w-[120px] rounded-full bg-oc-lime min-[900px]:block" />
+
+      <header className="flex items-center justify-between gap-3">
+        <BrandLogo />
+        <Link href="/privacy" className="inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-oc-ink bg-white px-4 py-2 text-sm font-medium focus-visible:outline-oc-lavender-deep"><Icon name="shield-outline" strokeWidth={2} className="h-4 w-4" />Privacy</Link>
+      </header>
+
+      <main className="flex flex-1 flex-wrap content-center items-center gap-10 min-[900px]:gap-x-14">
+        <LandingHero />
+        <section aria-label="Join off campus" className="mx-auto flex w-full min-w-0 max-w-[560px] flex-col gap-5 min-[900px]:flex-[1_1_460px]">
+          {/* Decorative sample content, not a real post. */}
+          <div aria-hidden="true" className="max-w-[320px] rotate-2 self-end rounded-[20px_20px_20px_4px] border-[1.5px] border-oc-ink bg-white px-[18px] py-3.5">
+            <p className="text-sm font-semibold text-oc-lavender-deep">nightowl.exe <span className="font-normal text-oc-muted">· just now</span></p>
+            <p lang="hi-Latn" className="mt-1 text-base leading-[1.45]">kya placements ke liye DSA enough hai ya projects bhi chahiye?</p>
           </div>
-        </div>
-        <p className="text-center text-sm leading-6 text-muted">A little curiosity. A little kindness. A lot to talk about.</p>
-      </section>
-    </main>
+
+          <div className="flex flex-col gap-5 rounded-[28px] border-[1.5px] border-oc-ink bg-white p-6 shadow-[6px_6px_0_#15131C] sm:rounded-[36px] sm:p-11 sm:shadow-[10px_10px_0_#15131C]">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-oc-lavender-deep">{localDemo ? "Explore on your computer" : "a space to be yourself"}</p>
+            <h2 className="font-oc-display text-[34px] font-extrabold leading-none tracking-[-0.035em] sm:text-5xl">{localDemo ? "make yourself at home." : "welcome to your common room."}</h2>
+            <p className="text-lg leading-[1.55] text-oc-muted">{localDemo ? "Try the forum with a shared demo account. No external sign-in needed." : "Questions, ideas and honest conversations. Bring your perspective."}</p>
+            {errorCode && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-800">{localDemo ? "We couldn't open this local account. Please try again." : authErrors[errorCode] || authErrors.Default}</p>}
+            {localDemo ? <>
+              <LocalLogin />
+              <p className="border-t-[1.5px] border-dashed border-oc-divider pt-3.5 text-sm leading-6 text-oc-muted">Demo accounts are shared, not private. Avoid sharing personal information.</p>
+            </> : <>
+              <GoogleSignInButton configured={configured} />
+              <div className="flex gap-3 border-t-[1.5px] border-dashed border-oc-divider pt-[18px]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-oc-lavender"><Icon name="shield" strokeWidth={2} className="h-5 w-5" /></span>
+                <div>
+                  <p className="text-[17px] font-semibold">Your voice. Your alias.</p>
+                  <p className="mt-1 text-base leading-[1.55] text-oc-muted">Your posts show your chosen username. Your Google email, name and photo are never stored in the forum database.</p>
+                </div>
+              </div>
+              <details className="group border-t-[1.5px] border-dashed border-oc-divider pt-3.5">
+                <summary className="flex min-h-11 list-none items-center gap-2.5 rounded-lg text-base font-semibold focus-visible:outline-oc-lavender-deep [&::-webkit-details-marker]:hidden">
+                  <span aria-hidden="true" className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-oc-lime motion-safe:transition-transform group-open:rotate-45"><Icon name="plus" strokeWidth={2} className="h-3.5 w-3.5" /></span>
+                  What anonymity means here
+                </summary>
+                <p className="pt-2 text-base leading-[1.55] text-oc-muted">Other students only ever see your chosen username. Google is used just to sign you in.</p>
+              </details>
+            </>}
+          </div>
+        </section>
+      </main>
+    </div>
   );
 }
