@@ -11,9 +11,9 @@ const chipStyles: Record<BoardSlug, string> = {
 };
 
 export default function LandingHero() {
-  return <section aria-label="About off campus" className="flex min-w-0 flex-[1_1_100%] flex-col gap-7 min-[900px]:flex-[1_1_480px]">
+  return <section aria-label="About off campus" className="mx-auto flex w-full min-w-0 flex-col gap-7">
     <p className="self-start rounded-full bg-oc-ink px-3.5 py-2 text-[13px] font-semibold uppercase tracking-[0.08em] text-oc-lime">campus lore, unfiltered</p>
-    <h1 className="font-oc-display text-[length:min(40px,8.7vw)] font-bold leading-[0.95] tracking-[-0.045em] text-oc-headline min-[900px]:text-[length:clamp(40px,5vw,95px)] min-[1092px]:max-[1279px]:text-[length:calc(5.5vw-12px)]">
+    <h1 className="font-oc-display text-[clamp(1.75rem,5vw,6rem)] font-bold leading-[0.95] tracking-[-0.045em] text-oc-headline">
       <span className="block">big thoughts.</span>{" "}
       <span className="block">real conversations.</span>{" "}
       <span className="mt-2 inline-block -rotate-[1.5deg] rounded-2xl bg-oc-lime px-3.5">your chosen name.</span>
