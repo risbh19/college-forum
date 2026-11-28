@@ -25,7 +25,7 @@ export default function BoardNavigation({ mobile = false }: { mobile?: boolean }
   </nav>;
   return <nav aria-label="Boards" className="space-y-1.5">{links.map(board => {
     const active = pathname === board.href;
-    return <Link key={board.slug} href={board.href} aria-current={active ? "page" : undefined} className={`flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors ${active ? "bg-indigo-50 text-indigo-800" : "text-muted hover:bg-white hover:text-ink"}`}>
+    return <Link key={board.slug} href={board.href} aria-current={active ? "page" : undefined} className={`flex min-h-12 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors ${active ? "bg-oc-lavender text-ink" : "text-muted hover:bg-white hover:text-ink"}`}>
       <Icon name={boardIcons[board.slug] || "grid"} className="h-5 w-5 shrink-0" />{board.label}{active && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-indigo-600" aria-hidden="true" />}
     </Link>;
   })}</nav>;

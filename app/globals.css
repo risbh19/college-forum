@@ -5,6 +5,7 @@
 @layer base {
   html { @apply scroll-pt-40; }
   body { @apply min-h-screen bg-canvas text-ink; }
+  h1, h2, h3 { @apply font-oc-display; }
   ::selection { @apply bg-indigo-100 text-indigo-950; }
   :focus-visible { @apply outline outline-2 outline-offset-4 outline-indigo-700; }
   button, input, select, textarea { font: inherit; }

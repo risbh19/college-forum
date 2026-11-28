@@ -5,10 +5,10 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        canvas: '#F7F8FC',
-        ink: '#17233B',
-        muted: '#526078',
-        line: '#DEE3ED',
+        canvas: '#F5F2EC',
+        ink: '#15131C',
+        muted: '#5B5766',
+        line: '#CFC9DA',
         control: '#8490A5',
         indigo: {
           50: '#F2EFFF', 100: '#E7E0FF', 200: '#D0C4FF', 300: '#B4A0FA',
@@ -16,13 +16,20 @@ const config: Config = {
           800: '#3F2989', 900: '#34256C', 950: '#21163F',
         },
         slate: { 400: '#66758B' },
+        // Off Campus brand colors.
+        oc: {
+          paper: '#F5F2EC', ink: '#15131C', headline: '#101010', lavender: '#CDBEFF',
+          'lavender-deep': '#5B3FD1', lime: '#D4FF4F', muted: '#5B5766', divider: '#CFC9DA',
+        },
       },
       boxShadow: {
-        panel: '0 4px 24px -12px rgb(23 35 59 / 0.12)',
-        float: '0 24px 64px -28px rgb(23 35 59 / 0.22)',
+        panel: '3px 3px 0 #15131C',
+        float: '5px 5px 0 #15131C',
       },
       fontFamily: {
-        sans: ['Inter', 'Segoe UI', 'Arial', 'sans-serif'],
+        sans: ['var(--font-inter)', 'Segoe UI', 'Arial', 'sans-serif'],
+        'oc-sans': ['var(--font-inter)', 'Segoe UI', 'Arial', 'sans-serif'],
+        'oc-display': ['var(--font-bricolage)', 'Segoe UI', 'Arial', 'sans-serif'],
       },
     },
   },

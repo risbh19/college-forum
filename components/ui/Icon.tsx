@@ -1,6 +1,6 @@
 import type { SVGProps } from "react";
 
-export type IconName = "grid" | "chat" | "code" | "home" | "briefcase" | "heart" | "plus" | "arrow-up" | "arrow-down" | "arrow-right" | "arrow-left" | "shield" | "logout" | "chevron-down" | "sparkles" | "check" | "alert" | "trash" | "pen";
+export type IconName = "grid" | "chat" | "code" | "home" | "briefcase" | "heart" | "plus" | "arrow-up" | "arrow-down" | "arrow-right" | "arrow-left" | "shield" | "shield-outline" | "logout" | "chevron-down" | "sparkles" | "check" | "alert" | "trash" | "pen";
 
 const paths: Record<IconName, React.ReactNode> = {
   grid: <><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>,
@@ -15,6 +15,7 @@ const paths: Record<IconName, React.ReactNode> = {
   "arrow-right": <path d="M5 12h14m-6-6 6 6-6 6" />,
   "arrow-left": <path d="M19 12H5m6-6-6 6 6 6" />,
   shield: <><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" /><path d="m8.5 11.5 2.5 2.5 4.5-5" /></>,
+  "shield-outline": <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" />,
   logout: <><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m7 14 5-5-5-5M21 12H9" /></>,
   "chevron-down": <path d="m6 9 6 6 6-6" />,
   sparkles: <><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3Zm7 0v4m-2-2h4" /></>,
