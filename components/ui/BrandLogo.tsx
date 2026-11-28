@@ -13,6 +13,6 @@ export default function BrandLogo({ href = "/login" }: { href?: string }) {
         <circle cx="96" cy="69" r="3.6" fill="#15131C" />
       </svg>
     </span>
-    <span className="whitespace-nowrap font-oc-display text-xl sm:text-2xl font-extrabold tracking-[-0.03em]">off campus<span className="text-oc-lavender-deep">.</span></span>
+    <span className="hidden whitespace-nowrap min-[360px]:inline font-oc-display text-xl sm:text-2xl font-extrabold tracking-[-0.03em]">off campus<span className="text-oc-lavender-deep">.</span></span>
   </Link>;
 }

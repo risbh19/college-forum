@@ -27,18 +27,18 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const errorCode = typeof query.error === "string" ? query.error : undefined;
 
   return (
-    <div className={`relative isolate flex min-h-dvh flex-col gap-10 overflow-hidden bg-oc-paper p-5 font-oc-sans text-oc-ink min-[900px]:min-h-[max(900px,100dvh)] min-[900px]:px-12 min-[900px]:pb-8 min-[900px]:pt-7`}>
+    <div className="relative isolate flex min-h-dvh flex-col gap-8 overflow-x-clip bg-oc-paper p-[clamp(1rem,3vw,3rem)] font-oc-sans text-oc-ink">
       <div aria-hidden="true" className="absolute -right-20 -top-24 -z-10 h-64 w-64 rounded-full bg-oc-lavender min-[900px]:-right-[120px] min-[900px]:-top-[140px] min-[900px]:h-[420px] min-[900px]:w-[420px]" />
       <div aria-hidden="true" className="absolute bottom-[90px] left-[44%] -z-10 hidden h-[120px] w-[120px] rounded-full bg-oc-lime min-[900px]:block" />
 
-      <header className="flex items-center justify-between gap-3">
+      <header className="flex flex-wrap items-center justify-between gap-3">
         <BrandLogo />
         <Link href="/privacy" className="inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] border-oc-ink bg-white px-4 py-2 text-sm font-medium focus-visible:outline-oc-lavender-deep"><Icon name="shield-outline" strokeWidth={2} className="h-4 w-4" />Privacy</Link>
       </header>
 
-      <main className="flex flex-1 flex-wrap content-center items-center gap-10 min-[900px]:gap-x-14">
+      <main className="grid flex-1 grid-cols-[repeat(auto-fit,minmax(min(100%,28rem),1fr))] content-center items-center gap-[clamp(2rem,4vw,5rem)]">
         <LandingHero />
-        <section aria-label="Join off campus" className="mx-auto flex w-full min-w-0 max-w-[560px] flex-col gap-5 min-[900px]:flex-[1_1_460px]">
+        <section aria-label="Join off campus" className="mx-auto flex w-full min-w-0 max-w-prose flex-col gap-5">
           {/* Decorative sample content, not a real post. */}
           <div aria-hidden="true" className="max-w-[320px] rotate-2 self-end rounded-[20px_20px_20px_4px] border-[1.5px] border-oc-ink bg-white px-[18px] py-3.5">
             <p className="text-sm font-semibold text-oc-lavender-deep">nightowl.exe <span className="font-normal text-oc-muted">· just now</span></p>
@@ -67,7 +67,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
                   <span aria-hidden="true" className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-oc-lime motion-safe:transition-transform group-open:rotate-45"><Icon name="plus" strokeWidth={2} className="h-3.5 w-3.5" /></span>
                   What anonymity means here
                 </summary>
-                <p className="pt-2 text-base leading-[1.55] text-oc-muted">Other students only ever see your chosen username. Google is used just to sign you in.</p>
+                <p className="pt-2 text-base leading-[1.55] text-oc-muted">Members see your username on your posts and comments. What you share can still identify you.</p>
               </details>
             </>}
           </div>
