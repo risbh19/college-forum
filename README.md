@@ -42,7 +42,7 @@ npm ci
 npm run local
 ```
 
-Open the printed URL, normally `http://localhost:3000`. On Windows, [Start Local.cmd](Start%20Local.cmd) starts the same app after dependency installation.
+Open the printed URL, normally `http://localhost:3000`.
 
 The launcher starts portable PostgreSQL, FastAPI and Next.js on loopback. It installs locked Python dependencies on first use and provides shared demo accounts without Google, Supabase, Docker or an `.env` file. Switch accounts by signing out. Demo accounts are shared and are not private.
 
@@ -68,7 +68,7 @@ flowchart TD
 
 FastAPI owns business logic, membership, ownership, moderation and database access. Next.js handles authentication, pages and a bounded same-origin gateway; it has no database client. Browser responses expose usernames, with the logged-in user's own anonymous ID as the documented session exception.
 
-The identity algorithm remains `HMAC-SHA256(ANON_PEPPER, lowercase(trim(email)))`, truncated to 32 hex characters. Preserve the pepper permanently for an existing database. The original [Prisma schema](prisma/schema.prisma) remains a migration reference; Alembic owns schema changes and PostgreSQL RLS.
+The identity algorithm remains `HMAC-SHA256(ANON_PEPPER, lowercase(trim(email)))`, truncated to 32 hex characters. Preserve the pepper permanently for an existing database. Alembic owns schema changes and PostgreSQL RLS.
 
 ## Deploy
 
@@ -114,6 +114,6 @@ For production, use the read-only `scripts/deployment-smoke.mjs` with your front
 | `backend/migrations/` | Frozen migration history and schema adoption |
 | `tests/`, `backend/tests/` | Frontend/privacy and backend/security regression coverage |
 | `scripts/` | Local launcher, Python setup and verification tools |
-| `docs/` | [Product/API spec](docs/SPEC.md), [migration notes](docs/FASTAPI_MIGRATION.md), [security review](docs/SECURITY_REVIEW.md) and deployment guides |
+| `docs/` | [Product/API spec](docs/SPEC.md) and deployment guides |
 
 Image uploads, post editing, nested replies, notifications, username changes and account-deletion UI are outside this version.
