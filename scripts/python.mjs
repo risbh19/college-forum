@@ -1,7 +1,6 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -19,8 +18,7 @@ export function runPython(args, env = process.env) {
 
 export async function ensurePython() {
   if (!existsSync(pythonPath)) {
-    const bundled = path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe');
-    const candidates = [process.env.COLLEGE_FORUM_PYTHON, ...(existsSync(bundled) ? [bundled] : []), 'python3', 'python'].filter(Boolean);
+    const candidates = [process.env.COLLEGE_FORUM_PYTHON, 'python3', 'python'].filter(Boolean);
     const base = candidates.find((candidate) => spawnSync(candidate, ['-c', 'import sys; sys.exit(0 if sys.version_info >= (3,11) else 1)'], { timeout: 5000, windowsHide: true, stdio: 'ignore' }).status === 0);
     if (!base) throw new Error('Python 3.11 or newer is required. Install Python and retry.');
     const result = spawnSync(base, ['-m', 'venv', path.join(backendRoot, '.venv')], { windowsHide: true, stdio: 'inherit' });
